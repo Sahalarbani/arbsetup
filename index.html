@@ -246,6 +246,42 @@
     }
 
     /* Info Section */
+    /* Preview Section */
+    .preview-wrapper {
+      padding: 60px 0;
+      background: var(--bg-main);
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    @media (max-width: 768px) {
+      .preview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    }
+    .preview-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .preview-card p {
+      padding: 16px;
+      text-align: center;
+      font-weight: 600;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      border-top: 1px solid var(--border);
+    }
+
     .info-wrapper {
       padding: 60px 0;
       background: var(--bg-main);
@@ -436,6 +472,22 @@
           <i data-lucide="shield-check" size="24"></i>
           <h3>Aman & Idempotent</h3>
           <p>Bebas dijalankan berkali-kali. File .bashrc lama selalu di-backup otomatis (format .backup).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="preview-wrapper">
+    <div class="container">
+      <h2 class="section-title">Preview Tampilan</h2>
+      <div class="preview-grid">
+        <div class="preview-card">
+          <img src="https://i.postimg.cc/fW2s8LzZ/Screenshot-20260625-151750-Termux.png" alt="Preview Tampilan Termux" />
+          <p>Tampilan Custom Termux Utama</p>
+        </div>
+        <div class="preview-card">
+          <img src="https://i.postimg.cc/TPJMg27q/Screenshot-20260625-151741-Termux.png" alt="Preview Tampilan Ubuntu Proot" />
+          <p>Tampilan Custom Ubuntu Proot</p>
         </div>
       </div>
     </div>
