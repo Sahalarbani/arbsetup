@@ -39,16 +39,16 @@ async function main() {
   }
 
   try {
-    setupTermuxPackages(context);
-    ensureUbuntuProot(context);
+    await setupTermuxPackages(context);
+    await ensureUbuntuProot(context);
     installTermuxBashrc(context);
     installUbuntuBashrc(context);
 
     logger.step("Finished");
     logger.success("Setup complete!");
   } catch (error) {
-    logger.error("Setup failed!");
-    logger.error(error.message);
+    logger.error("Setup halted due to an error.");
+    console.error(`\x1b[31m${error.message}\x1b[0m`);
     process.exit(1);
   }
 }
