@@ -20,6 +20,8 @@ Script akan otomatis:
 
 > **Aman dijalankan berulang kali.** File `.bashrc` yang sudah ada akan di-backup otomatis sebelum ditimpa (format: `.bashrc.arbsetup-backup-<timestamp>`).
 
+Saat proses instalasi berjalan, arbsetup menampilkan progress bar aktif supaya kamu tahu tool masih jalan. Progress bar ini adalah indikator aktivitas, bukan persen download asli dari `pkg` atau `proot-distro`.
+
 ## Flag Opsional
 
 | Flag | Fungsi |
