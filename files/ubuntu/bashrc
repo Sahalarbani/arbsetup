@@ -1,0 +1,12 @@
+# ========================================
+# Ubuntu proot custom .bashrc by arbsetup
+# ========================================
+
+# [GANTI BAGIAN INI DENGAN CONFIG ASLIMU]
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+alias cls='clear'
+
+export PROMPT_DIRTRIM=3
+PS1='\[\033[35m\][proot-ubuntu] \[\033[32m\]\w\[\033[00m\] \$ '

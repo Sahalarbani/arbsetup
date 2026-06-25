@@ -1,0 +1,17 @@
+# ========================================
+# Termux custom .bashrc by arbsetup
+# ========================================
+
+# [GANTI BAGIAN INI DENGAN CONFIG ASLIMU]
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+
+export PROMPT_DIRTRIM=3
+PS1='\[\033[36m\][termux] \[\033[32m\]\w\[\033[00m\] \$ '
+
+# Shortcut cepat masuk ubuntu proot
+alias ubuntu="proot-distro login ubuntu"
+
+# Contoh export path tools
+export PATH=$PATH:$HOME/.local/bin

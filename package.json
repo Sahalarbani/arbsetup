@@ -1,0 +1,24 @@
+{
+  "name": "arbsetup",
+  "version": "1.0.0",
+  "description": "One-command Termux + proot-Ubuntu environment setup by Sahal",
+  "main": "index.js",
+  "bin": {
+    "arbsetup": "./bin/setup.js"
+  },
+  "scripts": {
+    "start": "node bin/setup.js",
+    "test": "node bin/setup.js --dry-run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sahalarbani/arbsetup.git"
+  },
+  "keywords": ["termux", "setup", "dotfiles", "proot"],
+  "author": "Sahalarbani",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Sahalarbani/arbsetup/issues"
+  },
+  "homepage": "https://github.com/Sahalarbani/arbsetup#readme"
+}
