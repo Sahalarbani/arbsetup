@@ -13,7 +13,7 @@
       --bg-main: #fcfcfc;
       --surface: #ffffff;
       --text-main: #1f1f1f;
-      --text-muted: #666666;
+      --text-muted: #555555;
       --border: #eaeaea;
       --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
@@ -34,9 +34,9 @@
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 20px;
     }
 
     /* Navbar */
@@ -44,12 +44,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 24px 0;
+      padding: 20px 0;
     }
 
     .logo {
       font-weight: 800;
-      font-size: 1.5rem;
+      font-size: 1.3rem;
       letter-spacing: -0.5px;
       color: var(--text-main);
       text-decoration: none;
@@ -65,11 +65,12 @@
     .github-link {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       color: var(--text-main);
       text-decoration: none;
       font-weight: 500;
-      padding: 8px 16px;
+      font-size: 0.9rem;
+      padding: 6px 14px;
       border: 1px solid var(--border);
       border-radius: 8px;
       transition: all 0.2s;
@@ -82,27 +83,19 @@
 
     /* Hero Section */
     .hero {
-      padding: 80px 0;
+      padding: 60px 0;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 60px;
+      gap: 40px;
       align-items: center;
     }
 
-    @media (max-width: 768px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding: 40px 0;
-      }
-    }
-
     .hero-content h1 {
-      font-size: 3.5rem;
+      font-size: 2.8rem;
       font-weight: 800;
-      line-height: 1.1;
+      line-height: 1.15;
       letter-spacing: -1px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .hero-content h1 span {
@@ -110,36 +103,27 @@
     }
 
     .hero-content p {
-      font-size: 1.25rem;
+      font-size: 1.05rem;
       color: var(--text-muted);
-      margin-bottom: 40px;
-      max-width: 480px;
-    }
-
-    @media (max-width: 768px) {
-      .hero-content p {
-        margin: 0 auto 40px;
-      }
-      .hero-content h1 {
-        font-size: 2.5rem;
-      }
+      margin-bottom: 30px;
+      max-width: 440px;
     }
 
     /* Install Box */
     .install-box {
       background: var(--primary-light);
       border: 1px solid rgba(238, 77, 45, 0.2);
-      border-radius: 12px;
-      padding: 16px 24px;
+      border-radius: 10px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
 
     .install-box code {
       font-family: var(--font-mono);
-      font-size: 1.1rem;
+      font-size: 0.95rem;
       color: var(--primary-hover);
       font-weight: 600;
     }
@@ -148,15 +132,16 @@
       background: var(--primary);
       color: white;
       border: none;
-      padding: 10px 20px;
+      padding: 8px 16px;
       border-radius: 6px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       transition: background 0.2s;
+      white-space: nowrap;
     }
 
     .copy-btn:hover {
@@ -166,8 +151,8 @@
     /* Terminal Preview */
     .terminal {
       background: #111111;
-      border-radius: 12px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      border-radius: 10px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
       overflow: hidden;
       border: 1px solid #222;
       width: 100%;
@@ -175,15 +160,15 @@
 
     .terminal-header {
       background: #1a1a1a;
-      padding: 12px 16px;
+      padding: 10px 14px;
       display: flex;
-      gap: 8px;
+      gap: 6px;
       border-bottom: 1px solid #333;
     }
 
     .terminal-header .dot {
-      width: 12px;
-      height: 12px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
     }
 
@@ -192,9 +177,9 @@
     .dot.green { background: #27c93f; }
 
     .terminal-body {
-      padding: 24px;
+      padding: 20px;
       font-family: var(--font-mono);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       line-height: 1.5;
       color: #e6e6e6;
       overflow-x: auto;
@@ -209,49 +194,168 @@
     .ascii-art {
       color: #00bcd4;
       line-height: 1.2;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      white-space: pre;
+    }
+
+    /* Sections Shared */
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 30px;
+      letter-spacing: -0.5px;
+      text-align: center;
     }
 
     /* Features Section */
     .features-wrapper {
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 80px 0;
-      margin-top: 40px;
+      padding: 60px 0;
+      margin-top: 20px;
     }
 
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 40px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-item {
+      padding: 10px 0;
     }
 
     .feature-item i {
       color: var(--primary);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: inline-block;
       background: var(--primary-light);
-      padding: 12px;
-      border-radius: 10px;
+      padding: 10px;
+      border-radius: 8px;
     }
 
     .feature-item h3 {
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       margin-bottom: 8px;
       font-weight: 700;
     }
 
     .feature-item p {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
 
+    /* Info Section */
+    .info-wrapper {
+      padding: 60px 0;
+      background: var(--bg-main);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 24px;
+      border-radius: 10px;
+    }
+
+    .info-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-card p, .info-card ul {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .info-card ul {
+      padding-left: 20px;
+    }
+
+    .info-card ul li {
+      margin-bottom: 8px;
+    }
+
+    .info-card code.block {
+      display: block;
+      background: #f4f4f4;
+      padding: 12px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-main);
+      overflow-x: auto;
+    }
+    
+    .info-card code.inline {
+      background: #f4f4f4;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--primary);
+    }
+
+    /* Footer */
     footer {
       text-align: center;
-      padding: 40px 0;
+      padding: 30px 0;
       color: var(--text-muted);
       border-top: 1px solid var(--border);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
+      background: var(--surface);
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: left;
+        padding: 30px 0 40px;
+        gap: 30px;
+      }
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: 2.1rem;
+      }
+      .hero-content p {
+        font-size: 0.95rem;
+        margin-bottom: 24px;
+      }
+      .install-box {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .copy-btn {
+        justify-content: center;
+        padding: 10px;
+      }
+      .terminal-body {
+        padding: 16px;
+        font-size: 0.75rem;
+      }
+      .ascii-art {
+        font-size: 0.65rem;
+      }
+      .section-title {
+        font-size: 1.4rem;
+      }
     }
   </style>
 </head>
@@ -264,7 +368,7 @@
         arb<span>setup</span>
       </a>
       <a href="https://github.com/Sahalarbani/arbsetup" class="github-link" target="_blank">
-        <i data-lucide="github" size="20"></i> GitHub
+        <i data-lucide="github" size="18"></i> GitHub
       </a>
     </nav>
 
@@ -276,7 +380,7 @@
         <div class="install-box">
           <code>npx github:Sahalarbani/arbsetup</code>
           <button class="copy-btn" onclick="copyInstallCmd(this)">
-            <i data-lucide="copy" size="16"></i> Copy
+            <i data-lucide="copy" size="14"></i> Copy
           </button>
         </div>
       </div>
@@ -290,8 +394,7 @@
         <div class="terminal-body">
           <div><span class="cmd-prompt">~ $</span> <span class="cmd-text">npx github:Sahalarbani/arbsetup</span></div>
           <br>
-          <div class="ascii-art">
-    _         _     ____       _
+          <div class="ascii-art">    _         _     ____       _
    / \   _ __| |__ / ___|  ___| |_ _   _ _ __
   / _ \ | '__| '_ \___ \ / _ \ __| | | | '_ \
  / ___ \| |  | |_) |___) |  __/ |_| |_| | |_) |
@@ -301,9 +404,6 @@
           <br>
           <div><span class="log-dim">==></span> Setup paket Termux</div>
           <div><span class="log-success">ok</span> Paket Termux berhasil diinstall.</div>
-          <br>
-          <div><span class="log-dim">==></span> Setup Ubuntu proot container</div>
-          <div><span class="log-success">ok</span> Container Ubuntu proot sudah ada.</div>
           <br>
           <div><span class="log-dim">==></span> Install .bashrc Termux</div>
           <div>[<span class="log-info">████████████████████</span>] 100% | Menjalankan copy...</div>
@@ -315,26 +415,49 @@
 
   <section class="features-wrapper">
     <div class="container">
+      <h2 class="section-title">Fitur Otomatis</h2>
       <div class="features-grid">
         <div class="feature-item">
-          <i data-lucide="package" size="28"></i>
+          <i data-lucide="package" size="24"></i>
           <h3>Auto Install Paket</h3>
-          <p>Otomatis mengunduh dan menginstal git, nodejs, python, openssh, nano, dan alat esensial lainnya via pkg.</p>
+          <p>Otomatis mengunduh git, nodejs, python, openssh, nano, dan alat esensial lainnya via pkg Termux.</p>
         </div>
         <div class="feature-item">
-          <i data-lucide="layers" size="28"></i>
+          <i data-lucide="layers" size="24"></i>
           <h3>Ubuntu Proot Ready</h3>
-          <p>Mengecek dan menginstal lingkungan proot-distro Ubuntu secara otomatis jika belum tersedia di Termux.</p>
+          <p>Mengecek dan menginstal lingkungan proot-distro Ubuntu secara otomatis jika belum tersedia.</p>
         </div>
         <div class="feature-item">
-          <i data-lucide="file-code-2" size="28"></i>
+          <i data-lucide="file-code-2" size="24"></i>
           <h3>Dotfiles Management</h3>
-          <p>Menerapkan file konfigurasi custom .bashrc kamu ke host Termux maupun di dalam container Ubuntu.</p>
+          <p>Menerapkan custom .bashrc kamu ke host Termux utama maupun di dalam rootfs Ubuntu proot.</p>
         </div>
         <div class="feature-item">
-          <i data-lucide="shield-check" size="28"></i>
+          <i data-lucide="shield-check" size="24"></i>
           <h3>Aman & Idempotent</h3>
-          <p>Berjalan mulus berkali-kali. File .bashrc lama akan di-backup otomatis sebelum file baru diterapkan.</p>
+          <p>Bebas dijalankan berkali-kali. File .bashrc lama selalu di-backup otomatis (format .backup).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-wrapper">
+    <div class="container">
+      <h2 class="section-title">Informasi & Penggunaan</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3><i data-lucide="info" size="18" color="#ee4d2d"></i> Prasyarat Instalasi</h3>
+          <p>Karena alat ini dibuat menggunakan ekosistem Node.js, kamu wajib menginstal Node.js di Termux baru sebelum menjalankan perintah instalasi di atas.</p>
+          <code class="block">pkg update -y<br>pkg install nodejs -y</code>
+        </div>
+        <div class="info-card">
+          <h3><i data-lucide="terminal" size="18" color="#ee4d2d"></i> Opsi Lanjutan (Flags)</h3>
+          <p>Kamu dapat menambahkan flag di akhir perintah instalasi untuk mengubah cara kerja script:</p>
+          <ul>
+            <li><code class="inline">--dry-run</code> Simulasi proses (melihat log) tanpa mengubah file asli di perangkatmu.</li>
+            <li><code class="inline">--skip-packages</code> Melewati update dan instalasi paket dari pkg.</li>
+            <li><code class="inline">--skip-ubuntu</code> Melewati proses instalasi Ubuntu proot.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -342,7 +465,7 @@
 
   <footer>
     <div class="container">
-      &copy; 2026 Sahalarbani. Built for Termux.
+      &copy; 2026 Sahalarbani. Dibuat untuk ekosistem Termux.
     </div>
   </footer>
 
@@ -353,9 +476,10 @@
       const cmd = "npx github:Sahalarbani/arbsetup";
       navigator.clipboard.writeText(cmd).then(() => {
         const originalHtml = btn.innerHTML;
-        btn.innerHTML = '<i data-lucide="check" size="16"></i> Copied!';
+        btn.innerHTML = '<i data-lucide="check" size="14"></i> Copied!';
         lucide.createIcons();
         btn.style.background = '#27c93f';
+        btn.style.color = '#fff';
         
         setTimeout(() => {
           btn.innerHTML = originalHtml;
