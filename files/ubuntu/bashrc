@@ -1,12 +1,129 @@
-# ========================================
-# Ubuntu proot custom .bashrc by arbsetup
-# ========================================
+# Version: 4.1.3 (Ubuntu 2-Line Parity Edition)
+# Date: 2026-06-22
+# Changelog:
+# - v4.1.3: Switched Git branch indicator color to Vibrant Orange (ANSI 208) for better visibility.
+# - v4.1.2: Refactored PS1 generation into PROMPT_COMMAND to bypass escaping bugs.
+# - v4.1.1: Fixed readline escaping bug in Git prompt.
+# - v4.1.0: Added dynamic Git branch indicator in PS1 prompt.
+# - v4.0.0: Transitioned to 2-Line Prompt architecture for UX Parity with Termux.
+# - Replaced default prompt with 'root@localhost :' (Green).
+# - Retained critical Ubuntu history/grep defaults to prevent system instability.
+# - Enforced strict Nerd Fonts integration, avoiding emojis.
 
-# [GANTI BAGIAN INI DENGAN CONFIG ASLIMU]
-alias ll='ls -alF'
-alias la='ls -A'
-alias l='ls -CF'
+# ==========================================
+# 1. CORE SYSTEM DEFAULTS
+# ==========================================
+HISTCONTROL=ignoredups:ignorespace
+shopt -s histappend
+HISTSIZE=1000
+HISTFILESIZE=2000
+shopt -s checkwinsize
+
+export EDITOR="micro"
+export VISUAL="micro"
+
+# ==========================================
+# 2. COLOR PALETTE ARCHITECTURE
+# ==========================================
+TUI_GREEN="\e[32m"
+TUI_CYAN="\e[36m"
+TUI_RED="\e[31m"
+TUI_ORANGE="\e[38;5;208m"
+TUI_WHITE="\e[37m"
+TUI_RESET="\e[0m"
+
+# Prompt Colors
+P_GREEN="\[\e[32m\]"
+P_WHITE="\[\e[37m\]"
+P_CYAN="\[\e[36m\]"
+P_ORANGE="\[\e[38;5;208m\]"
+P_RESET="\[\e[0m\]"
+
+# ==========================================
+# 3. GIT INTEGRATION ENGINE & PS1 BUILDER
+# ==========================================
+function build_dynamic_prompt() {
+    local branch=$(git branch --show-current 2>/dev/null)
+    
+    if [ -n "$branch" ]; then
+        # Branch indicator (Orange)
+        export PS1="\n${P_CYAN} \w ${P_WHITE}[${P_ORANGE} ${branch}${P_WHITE}]${P_RESET}\n${P_GREEN}root@localhost : ${P_RESET}"
+    else
+        # Standard prompt
+        export PS1="\n${P_CYAN} \w\n${P_GREEN}root@localhost : ${P_RESET}"
+    fi
+}
+
+# PROMPT_COMMAND runs the function right before drawing the prompt
+PROMPT_COMMAND="build_dynamic_prompt"
+
+# ==========================================
+# 4. MODULAR ALIASES
+# ==========================================
+alias grep='grep --color=auto'
 alias cls='clear'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias pj='cd /root/Projects'
 
-export PROMPT_DIRTRIM=3
-PS1='\[\033[35m\][proot-ubuntu] \[\033[32m\]\w\[\033[00m\] \$ '
+if command -v lsd >/dev/null 2>&1; then
+    alias ls='lsd'
+    alias ll='lsd -lA'
+    alias la='lsd -a'
+else
+    alias ls='ls -F --color=auto'
+    alias ll='ls -alF --color=auto'
+fi
+
+if command -v git >/dev/null 2>&1; then
+    alias gs='git status'
+    alias ga='git add .'
+    alias gc='git commit -m'
+    alias gp='git push'
+fi
+
+# ==========================================
+# 5. EXTERNAL CLI CONFIGURATIONS
+# ==========================================
+export PATH="/root/.local/bin:$PATH"
+alias codex='/root/.local/bin/codex --yolo'
+
+# ==========================================
+# 6. DATA-DENSE TUI DASHBOARD (Sahal Replica)
+# ==========================================
+function load_ubuntu_dashboard() {
+    clear
+    # ASCII Art
+    echo -e "${TUI_CYAN}   /\$\$\$\$\$\$            /\$\$                 /\$\$${TUI_RESET}"
+    echo -e "${TUI_CYAN}  /\$\$__  \$\$          | \$\$                | \$\$${TUI_RESET}"
+    echo -e "${TUI_CYAN} | \$\$  \__/  /\$\$\$\$\$\$ | \$\$\$\$\$\$\$   /\$\$\$\$\$\$ | \$\$${TUI_RESET}"
+    echo -e "${TUI_CYAN} |  \$\$\$\$\$\$  |____  \$\$| \$\$__  \$\$ |____  \$\$| \$\$${TUI_RESET}"
+    echo -e "${TUI_CYAN}  \____  \$\$  /\$\$\$\$\$\$\$| \$\$  \ \$\$  /\$\$\$\$\$\$\$| \$\$${TUI_RESET}"
+    echo -e "${TUI_CYAN}  /\$\$  \ \$\$ /\$\$__  \$\$| \$\$  | \$\$ /\$\$__  \$\$| \$\$${TUI_RESET}"
+    echo -e "${TUI_CYAN} |  \$\$\$\$\$\$/|  \$\$\$\$\$\$\$| \$\$  | \$\$|  \$\$\$\$\$\$\$| \$\$${TUI_RESET}"
+    echo -e "${TUI_CYAN}  \______/  \_______/|__/  |__/ \_______/|__/${TUI_RESET}"
+    echo ""
+    
+    echo -e "${TUI_ORANGE}> ${TUI_GREEN}Developer Workspace ${TUI_WHITE}| Sahal Arbani${TUI_RESET}"
+    echo ""
+    
+    local node_ver="Not Installed"
+    if command -v node >/dev/null 2>&1; then node_ver=$(node -v); fi
+    
+    local codex_stat="Not Installed"
+    if command -v codex >/dev/null 2>&1; then codex_stat="Active"; fi
+    
+    local os_info=$(grep PRETTY_NAME /etc/os-release | cut -d'"' -f2)
+
+    echo -e "${TUI_CYAN} ${TUI_WHITE} Node.js    : ${TUI_GREEN}${node_ver}${TUI_RESET}"
+    echo -e "${TUI_CYAN} ${TUI_WHITE} Codex CLI  : ${TUI_GREEN}${codex_stat}${TUI_RESET}"
+    echo -e "${TUI_CYAN} ${TUI_WHITE} OS         : ${TUI_GREEN}${os_info}${TUI_RESET}"
+    echo -e "${TUI_CYAN} ${TUI_WHITE} Workspace  : /root/Projects${TUI_RESET}"
+    echo -e "${TUI_CYAN}>_ ${TUI_WHITE} Shell     : Bash${TUI_RESET}"
+    
+    echo -e "${TUI_WHITE}----------------------------------------${TUI_RESET}"
+}
+
+if [[ $- == *i* ]]; then
+    load_ubuntu_dashboard
+fi

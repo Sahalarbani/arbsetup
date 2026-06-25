@@ -1,17 +1,179 @@
-# ========================================
-# Termux custom .bashrc by arbsetup
-# ========================================
+# Version: 2.3.0
+# Date: 2026-06-22
+# Changelog:
+# - v2.3.0: Injected dynamic Git branch indicator using PROMPT_COMMAND to bypass readline bugs.
+#           Added Vibrant Orange (ANSI 208) for Git branch highlighting.
+# - v2.2.0: Injected --bind parameter to PRoot login aliases for seamless Projects directory sharing.
+# - v2.1.0: Fixed arithmetic syntax error in RAM parser and bypassed Android 10+ wlan0 ifconfig.
+# - v2.0.0: Major overhaul to a Data-Dense TUI with Slant ASCII art and real-time metrics.
 
-# [GANTI BAGIAN INI DENGAN CONFIG ASLIMU]
-alias ll='ls -alF'
-alias la='ls -A'
-alias l='ls -CF'
+# ==========================================
+# 1. CORE ENVIRONMENT & EDITOR
+# ==========================================
+export EDITOR="micro"
+export VISUAL="micro"
 
-export PROMPT_DIRTRIM=3
-PS1='\[\033[36m\][termux] \[\033[32m\]\w\[\033[00m\] \$ '
+# Ensure shell environment is responsive to window resizing
+shopt -s checkwinsize
 
-# Shortcut cepat masuk ubuntu proot
-alias ubuntu="proot-distro login ubuntu"
+# ==========================================
+# 2. COLOR PALETTE ARCHITECTURE
+# ==========================================
+# A. TUI Colors (For Echo/Dashboard Rendering)
+TUI_GREEN="\e[32m"
+TUI_CYAN="\e[36m"
+TUI_BLUE="\e[34m"
+TUI_RED="\e[31m"
+TUI_MAGENTA="\e[35m"
+TUI_WHITE="\e[37m"
+TUI_ORANGE="\e[38;5;208m"
+TUI_RESET="\e[0m"
 
-# Contoh export path tools
-export PATH=$PATH:$HOME/.local/bin
+# B. Prompt Colors (Protected with \[ \] for accurate line-wrapping)
+P_GREEN="\[\e[32m\]"
+P_CYAN="\[\e[36m\]"
+P_MAGENTA="\[\e[35m\]"
+P_WHITE="\[\e[37m\]"
+P_ORANGE="\[\e[38;5;208m\]"
+P_RESET="\[\e[0m\]"
+
+# ==========================================
+# 3. DYNAMIC SYSTEM PARSERS
+# ==========================================
+get_greeting() {
+    local hour=$(date +%H)
+    if [ "$hour" -lt 12 ]; then
+        echo "Selamat Pagi"
+    elif [ "$hour" -lt 15 ]; then
+        echo "Selamat Siang"
+    elif [ "$hour" -lt 18 ]; then
+        echo "Selamat Sore"
+    else
+        echo "Selamat Malam"
+    fi
+}
+
+get_ram() {
+    if [ -f /proc/meminfo ]; then
+        local total=$(awk '/^MemTotal:/ {print $2}' /proc/meminfo)
+        local free=$(awk '/^MemFree:/ {print $2}' /proc/meminfo)
+        local buffers=$(awk '/^Buffers:/ {print $2}' /proc/meminfo)
+        local cached=$(awk '/^Cached:/ {print $2}' /proc/meminfo)
+        
+        buffers=${buffers:-0}
+        cached=${cached:-0}
+        
+        local used=$((total - free - buffers - cached))
+        echo "$((used / 1024))MB / $((total / 1024))MB"
+    else
+        echo "Unknown"
+    fi
+}
+
+get_storage() {
+    df -h /data 2>/dev/null | awk 'NR==2 {print $4}' || echo "N/A"
+}
+
+get_ip() {
+    local ip=$(ip route get 8.8.8.8 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="src") print $(i+1)}')
+    
+    if [ -z "$ip" ]; then
+        ip=$(ifconfig 2>/dev/null | awk '/inet / && !/127.0.0.1/ {print $2; exit}' | cut -d: -f2)
+    fi
+
+    if [ -z "$ip" ]; then
+        echo -e "${TUI_RED}Offline${TUI_RESET}"
+    else
+        echo -e "${TUI_GREEN}${ip} (Online)${TUI_RESET}"
+    fi
+}
+
+get_uptime() {
+    if command -v uptime >/dev/null 2>&1; then
+        uptime -p | sed 's/up //'
+    else
+        echo "Unknown"
+    fi
+}
+
+# ==========================================
+# 4. DYNAMIC PROMPT BUILDER (Git Integration)
+# ==========================================
+function build_dynamic_prompt() {
+    local branch=$(git branch --show-current 2>/dev/null)
+    
+    if [ -n "$branch" ]; then
+        # Prompt dengan Status Git (Orange)
+        export PS1="\n${P_CYAN} \w ${P_WHITE}[${P_ORANGE} ${branch}${P_WHITE}]${P_RESET}\n${P_MAGENTA}❯${P_RESET} "
+    else
+        # Prompt Standar
+        export PS1="\n${P_CYAN} \w\n${P_MAGENTA}❯${P_RESET} "
+    fi
+}
+
+# PROMPT_COMMAND runs the function right before drawing the prompt
+PROMPT_COMMAND="build_dynamic_prompt"
+
+# ==========================================
+# 5. MODULAR ALIASES (WITH PROOT BINDING)
+# ==========================================
+alias cls='clear'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias pj='cd ~/Projects'
+
+if command -v lsd >/dev/null 2>&1; then
+    alias ls='lsd'
+    alias ll='lsd -lA'
+    alias la='lsd -a'
+else
+    alias ls='ls -F --color=auto'
+    alias ll='ls -alF --color=auto'
+fi
+
+# The Engine: Proot Ubuntu Switch with Directory Binding
+if command -v proot-distro >/dev/null 2>&1; then
+    alias ub='proot-distro login ubuntu --bind ~/Projects:/root/Projects'
+    alias ubuntu='proot-distro login ubuntu --bind ~/Projects:/root/Projects'
+fi
+
+if command -v git >/dev/null 2>&1; then
+    alias gs='git status'
+    alias ga='git add .'
+    alias gc='git commit -m'
+    alias gp='git push'
+fi
+
+# ==========================================
+# 6. DATA-DENSE TUI DASHBOARD
+# ==========================================
+function load_dashboard() {
+    clear
+    echo -e "${TUI_CYAN}   /\$\$\$\$\$\$            /\$\$                 /\$\$${TUI_RESET}"
+    echo -e "${TUI_CYAN}  /\$\$__  \$\$          | \$\$                | \$\$${TUI_RESET}"
+    echo -e "${TUI_CYAN} | \$\$  \__/  /\$\$\$\$\$\$ | \$\$\$\$\$\$\$   /\$\$\$\$\$\$ | \$\$${TUI_RESET}"
+    echo -e "${TUI_CYAN} |  \$\$\$\$\$\$  |____  \$\$| \$\$__  \$\$ |____  \$\$| \$\$${TUI_RESET}"
+    echo -e "${TUI_CYAN}  \____  \$\$  /\$\$\$\$\$\$\$| \$\$  \ \$\$  /\$\$\$\$\$\$\$| \$\$${TUI_RESET}"
+    echo -e "${TUI_CYAN}  /\$\$  \ \$\$ /\$\$__  \$\$| \$\$  | \$\$ /\$\$__  \$\$| \$\$${TUI_RESET}"
+    echo -e "${TUI_CYAN} |  \$\$\$\$\$\$/|  \$\$\$\$\$\$\$| \$\$  | \$\$|  \$\$\$\$\$\$\$| \$\$${TUI_RESET}"
+    echo -e "${TUI_CYAN}  \______/  \_______/|__/  |__/ \_______/|__/${TUI_RESET}"
+    echo ""
+    
+    echo -e "${TUI_MAGENTA}❯ ${TUI_GREEN}Developer Workspace ${TUI_WHITE}| Sahal Arbani${TUI_RESET}"
+    echo ""
+    
+    echo -e "${TUI_CYAN}󰥔 ${TUI_WHITE} Waktu      : $(get_greeting), $(date +'%H:%M') WIB${TUI_RESET}"
+    echo -e "${TUI_CYAN} ${TUI_WHITE} Lokasi     : Semarang, ID${TUI_RESET}"
+    echo -e "${TUI_CYAN}󰘚 ${TUI_WHITE} Memori     : $(get_ram)${TUI_RESET}"
+    echo -e "${TUI_CYAN}󰋊 ${TUI_WHITE} Sisa Ruang : $(get_storage)${TUI_RESET}"
+    echo -e "${TUI_CYAN}󰖩 ${TUI_WHITE} Jaringan   : $(get_ip)${TUI_RESET}"
+    echo -e "${TUI_CYAN} ${TUI_WHITE} Arsitektur : $(uname -m)${TUI_RESET}"
+    echo -e "${TUI_CYAN}󰞷 ${TUI_WHITE} Shell/Up   : Bash | $(get_uptime)${TUI_RESET}"
+    
+    echo -e "${TUI_WHITE}----------------------------------------${TUI_RESET}"
+}
+
+# Execute dashboard only on interactive sessions
+if [[ $- == *i* ]]; then
+    load_dashboard
+fi
